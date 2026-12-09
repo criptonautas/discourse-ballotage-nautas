@@ -1,6 +1,7 @@
 import Component from "@glimmer/component";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
+import { trustHTML } from "@ember/template";
 import { or } from "discourse/truth-helpers";
 import DEmptyState from "discourse/ui-kit/d-empty-state";
 import DPageHeader from "discourse/ui-kit/d-page-header";
@@ -72,10 +73,13 @@ export default class BallotageVote extends Component {
         />
       {{/if}}
 
-      {{#if @data.info_text}}
+      {{#if @data.info_html}}
         <aside class="ballotage-info">
           {{dIcon "circle-info"}}
-          <p>{{@data.info_text}}</p>
+          {{! Cooked and sanitized on the server, like a post. }}
+          <div class="ballotage-info__text cooked">{{trustHTML
+              @data.info_html
+            }}</div>
         </aside>
       {{/if}}
     </div>

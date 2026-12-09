@@ -4,7 +4,7 @@ es:
     ballotage_voting_group: "Grupo que puede votar."
     ballotage_oversight_group: "Custodios: ven quién votó (en las publicaciones y en /ballotage/manage) y, al cerrar, el resultado. Nunca ven qué votó cada quien. Los administradores siempre tienen acceso."
     ballotage_oversight_can_manage: "Los custodios también pueden crear, cancelar, finalizar y borrar votaciones (si no, solo los administradores)."
-    ballotage_info_text: "Aviso opcional que aparece en /ballotage, por ejemplo quién puede votar. Déjalo vacío si no quieres mostrar nada."
+    ballotage_info_text: "Aviso opcional que aparece en /ballotage, por ejemplo quién puede votar. Admite Markdown. Déjalo vacío si no quieres mostrar nada."
     ballotage_timezone: "Zona horaria de las votaciones. En automático, cada votación usa la zona de quien la crea y cada persona ve las horas en la suya."
   ballotage:
     kind_tag:

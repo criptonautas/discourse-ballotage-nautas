@@ -27,8 +27,9 @@ module Ballotage
                can_vote: guardian.can_vote_in_ballotage?,
                can_oversee: guardian.can_oversee_ballotage?,
                # Served here rather than as a client setting so it isn't in the
-               # site settings anonymous visitors can read.
-               info_text: SiteSetting.ballotage_info_text.presence,
+               # site settings anonymous visitors can read. Cooked like a post
+               # (Markdown, sanitized HTML).
+               info_html: info_html,
                ballots: ballots.map { |b| ballot_json(b) },
              }
     end
@@ -126,6 +127,12 @@ module Ballotage
     end
 
     private
+
+    def info_html
+      text = SiteSetting.ballotage_info_text
+      return nil if text.blank?
+      PrettyText.cook(text)
+    end
 
     # One shape for every view: the post card, /ballotage and the management
     # list. Voters get their own has_voted; overseers additionally get
