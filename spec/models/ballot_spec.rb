@@ -253,7 +253,6 @@ RSpec.describe Ballotage::Ballot do
       expect(post.topic.reload.title).to start_with("[ADMISSION] Ballot topic")
 
       proposal = build_ballot(starts_at: 1.hour.ago, ends_at: 1.hour.from_now, kind: "proposal")
-      SiteSetting.allow_user_locale = true
       admin.update!(locale: "es")
       spanish = create_post(admin, proposal)
       expect(spanish.topic.reload.title).to start_with("[PROPUESTA] Ballot topic")

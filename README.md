@@ -154,7 +154,7 @@ handled organizationally (e.g. restrict database/console access during ballots).
 | `ballotage_voting_group` | *(none)* | Group whose members may vote. |
 | `ballotage_oversight_group` | *(none)* | Group that can see, at `/ballotage/manage`, who has voted and — after the end — the result. |
 | `ballotage_oversight_can_manage` | `false` | Whether the oversight group may also create, cancel and finalize ballots (otherwise only admins can). |
-| `ballotage_info_text` | *(empty)* | Optional plain-text notice shown below the content on `/ballotage`, e.g. who is eligible. Nothing is shown when empty. |
+| `ballotage_info_text` | *(empty)* | Optional notice shown below the content on `/ballotage`, e.g. who is eligible. Supports Markdown (rendered and sanitized like a post). Nothing is shown when empty. |
 | `ballotage_timezone` | *(automatic)* | Time zone for ballot start/end times. Automatic: the creator's profile zone; everyone sees times in their own zone. Pick a zone to force one for everyone. |
 
 ## Permissions
