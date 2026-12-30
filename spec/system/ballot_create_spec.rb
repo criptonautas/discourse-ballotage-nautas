@@ -37,4 +37,26 @@ RSpec.describe "Creating a ballot" do
 
     expect(page).to have_no_css(".ballotage-create-modal .user-chooser")
   end
+
+  [false, true].each do |new_controls|
+    it "saves the chosen rule and visibility with new select controls #{new_controls ? "on" : "off"}" do
+      SiteSetting.enable_new_select_controls = new_controls
+      sign_in(admin)
+      visit("/ballotage/manage")
+
+      find(".d-page-header__actions .btn-primary").click
+      find(".ballotage-create-modal input[value='proposal']").click
+      find(".ballotage-create-modal input[name='title']").fill_in(with: "Adopt the new rules")
+      form = PageObjects::Components::FormKit.new(".ballotage-create-modal form")
+      form.field("approval_rule").select("unanimous")
+      form.field("result_visibility").select("overseers")
+      find(".ballotage-create-modal .form-kit__button[type='submit']").click
+
+      expect(page).to have_no_css(".ballotage-create-modal")
+      expect(Ballotage::Ballot.last).to have_attributes(
+        approval_rule: "unanimous",
+        result_visibility: "overseers",
+      )
+    end
+  end
 end

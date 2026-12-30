@@ -13,6 +13,9 @@ import { isoDateFromToday } from "../lib/ballotage-format";
 const APPROVAL_RULES = ["majority", "two_thirds", "unanimous"];
 const VISIBILITIES = ["outcome", "counts", "overseers"];
 
+const toOptions = (ids, label) =>
+  ids.map((id) => ({ id, name: i18n(label(id)) }));
+
 // Creates a ballot; used by the composer button and the management page.
 export default class BallotageForm extends Component {
   @service currentUser;
@@ -35,6 +38,19 @@ export default class BallotageForm extends Component {
     start_time: "00:01",
     end_time: "23:59",
   };
+
+  rejectionModes = toOptions(
+    ["count", "percent"],
+    (id) => `ballotage.manage.form.rejection_mode_${id}`
+  );
+  approvalRules = toOptions(
+    APPROVAL_RULES,
+    (id) => `ballotage.approval_rule.${id}`
+  );
+  visibilities = toOptions(
+    VISIBILITIES,
+    (id) => `ballotage.result_visibility.${id}`
+  );
 
   // Switching kind resets visibility to that kind's usual practice:
   // admissions announce only the outcome, proposals their counts too.
@@ -236,14 +252,7 @@ export default class BallotageForm extends Component {
               @format="full"
               as |field|
             >
-              <field.Control as |select|>
-                <select.Option @value="count">{{i18n
-                    "ballotage.manage.form.rejection_mode_count"
-                  }}</select.Option>
-                <select.Option @value="percent">{{i18n
-                    "ballotage.manage.form.rejection_mode_percent"
-                  }}</select.Option>
-              </field.Control>
+              <field.Control @options={{this.rejectionModes}} />
             </form.Field>
           </row.Col>
           <row.Col @size={{6}}>
@@ -292,13 +301,7 @@ export default class BallotageForm extends Component {
               @format="full"
               as |field|
             >
-              <field.Control as |select|>
-                {{#each APPROVAL_RULES as |rule|}}
-                  <select.Option @value={{rule}}>{{i18n
-                      (concat "ballotage.approval_rule." rule)
-                    }}</select.Option>
-                {{/each}}
-              </field.Control>
+              <field.Control @options={{this.approvalRules}} />
             </form.Field>
           </row.Col>
         {{/unless}}
@@ -325,13 +328,7 @@ export default class BallotageForm extends Component {
         @format="full"
         as |field|
       >
-        <field.Control as |select|>
-          {{#each VISIBILITIES as |visibility|}}
-            <select.Option @value={{visibility}}>{{i18n
-                (concat "ballotage.result_visibility." visibility)
-              }}</select.Option>
-          {{/each}}
-        </field.Control>
+        <field.Control @options={{this.visibilities}} />
       </form.Field>
 
       {{#if (eq data.result_visibility "counts")}}
