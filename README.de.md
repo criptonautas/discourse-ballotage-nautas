@@ -61,5 +61,5 @@ aktivieren, Abstimmungsgruppe (`ballotage_voting_group`) und Aufsichtsgruppe
 (`ballotage_timezone`, leer = automatisch) und die Verwaltung durch die Aufsicht
 (`ballotage_oversight_can_manage`).
 
-Voraussetzung: Discourse 2026.7 oder neuer. Code: GPL-3.0 ([LICENSE](LICENSE)).
+Voraussetzung: Discourse 2027.1 oder neuer. Code: GPL-3.0 ([LICENSE](LICENSE)).
 Dieser Text: [CC BY-NC-SA 4.0](CC-BY-NC-SA-4.0.txt).

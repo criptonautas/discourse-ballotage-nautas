@@ -5,7 +5,7 @@
 # version: 1.1.0
 # authors: DaniW42 — Forked by Criptonautas
 # url: https://github.com/criptonautas/discourse-ballotage-nautas
-# required_version: 2026.7.0
+# required_version: 2027.1.0-latest
 
 enabled_site_setting :ballotage_enabled
 

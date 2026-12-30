@@ -6,7 +6,7 @@ Maintained by Criptonautas. Not affiliated with or endorsed by Discourse (Civili
 
 [![Discourse Plugin](https://github.com/criptonautas/discourse-ballotage-nautas/actions/workflows/discourse-plugin.yml/badge.svg)](https://github.com/criptonautas/discourse-ballotage-nautas/actions/workflows/discourse-plugin.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
-[![Discourse 2026.7+](https://img.shields.io/badge/Discourse-2026.7%2B-blue?logo=discourse)](https://www.discourse.org/)
+[![Discourse 2027.1+](https://img.shields.io/badge/Discourse-2027.1%2B-blue?logo=discourse)](https://www.discourse.org/)
 
 > **This is a fork** of [DaniW42/discourse-ballotage](https://github.com/DaniW42/discourse-ballotage)
 > by DaniW42, maintained by [Criptonautas](https://github.com/criptonautas). All credit
@@ -261,7 +261,7 @@ CI runs specs and linters on every push to `main` and on pull requests.
 
 ## Status
 
-First release, not yet battle-tested in production. Compatible with Discourse 2026.7 and
+First release, not yet battle-tested in production. Compatible with Discourse 2027.1 and
 later.
 
 ## License
